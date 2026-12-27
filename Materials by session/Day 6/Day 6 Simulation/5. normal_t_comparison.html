@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>t-Distribution vs Standard Normal Animation</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f0f0;
+        }
+        .panel {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex: 1;
+            width: 100%;
+        }
+        img {
+            max-width: 80%;
+            height: auto;
+        }
+    </style>
+</head>
+<body>
+    <!-- Top panel for PDF -->
+    <div class="panel">
+        <img id="pdf-animation" src="t-normal pdf/frames/t_normal_frame_1.png" alt="PDF Animation">
+    </div>
+    <!-- Bottom panel for CDF -->
+    <div class="panel">
+        <img id="cdf-animation" src="t-normal cdf/frames/t_normal_frame_cdf1.png" alt="CDF Animation">
+    </div>
+
+    <script>
+        // Generate frame paths for PDF
+        const pdfFrames = [];
+        for (let df = 1; df <= 10; df++) {
+            pdfFrames.push(`t-normal pdf/frames/t_normal_frame_${df}.png`);
+        }
+        for (let df = 20; df <= 100; df += 10) {
+            pdfFrames.push(`t-normal pdf/frames/t_normal_frame_${df}.png`);
+        }
+        for (let df = 200; df <= 1000; df += 100) {
+            pdfFrames.push(`t-normal pdf/frames/t_normal_frame_${df}.png`);
+        }
+
+        // Generate frame paths for CDF
+        const cdfFrames = [];
+        for (let df = 1; df <= 10; df++) {
+            cdfFrames.push(`t-normal cdf/frames/t_normal_frame_cdf${df}.png`);
+        }
+        for (let df = 20; df <= 100; df += 10) {
+            cdfFrames.push(`t-normal cdf/frames/t_normal_frame_cdf${df}.png`);
+        }
+        for (let df = 200; df <= 1000; df += 100) {
+            cdfFrames.push(`t-normal cdf/frames/t_normal_frame_cdf${df}.png`);
+        }
+
+        // Initialize current frames for PDF and CDF
+        let currentPdfFrame = 0;
+        let currentCdfFrame = 0;
+
+        const pdfImgElement = document.getElementById("pdf-animation");
+        const cdfImgElement = document.getElementById("cdf-animation");
+
+        // Add keyboard navigation with left and right arrow keys
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "ArrowRight") {
+                // Navigate to the next frame for both PDF and CDF
+                currentPdfFrame = (currentPdfFrame + 1) % pdfFrames.length;
+                currentCdfFrame = (currentCdfFrame + 1) % cdfFrames.length;
+                pdfImgElement.src = pdfFrames[currentPdfFrame];
+                cdfImgElement.src = cdfFrames[currentCdfFrame];
+            } else if (event.key === "ArrowLeft") {
+                // Navigate to the previous frame for both PDF and CDF
+                currentPdfFrame = (currentPdfFrame - 1 + pdfFrames.length) % pdfFrames.length;
+                currentCdfFrame = (currentCdfFrame - 1 + cdfFrames.length) % cdfFrames.length;
+                pdfImgElement.src = pdfFrames[currentPdfFrame];
+                cdfImgElement.src = cdfFrames[currentCdfFrame];
+            }
+        });
+    </script>
+</body>
+</html>

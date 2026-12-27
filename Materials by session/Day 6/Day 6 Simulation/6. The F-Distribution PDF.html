@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>F-Distribution Graphs</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            line-height: 1.6;
+            text-align: center;
+        }
+        h1 {
+            color: #333;
+        }
+        img {
+            max-width: 80%;
+            height: auto;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        .instructions {
+            font-size: 14px;
+            color: #555;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>F-Distribution Graphs</h1>
+    <img id="graph" src="" alt="F-Distribution Graph">
+    <p class="instructions">Use the left and right arrow keys to navigate through the graphs.</p>
+
+    <script>
+        // Generate a list of graph filenames dynamically
+        const dfn = 3; // Fixed numerator degrees of freedom
+        const dfds = [
+            1, 2, 3, 4, 5, 10, 15, 25, 50, 100, 150, 200, 250, 300, 350, 400, 
+            450, 500, 1000, 2000, 3000, 4000, 5000, 6000, 7000, 8000, 9000, 10000
+        ];
+        const graphs = dfds.map(dfd => `f_pdf_dfn_${dfn}_dfd_${dfd}.png`);
+
+        // Folder containing the graphs
+        const graphFolder = "F-distribution/";
+
+        // Current graph index
+        let currentIndex = 0;
+
+        // Function to update the graph display
+        function updateGraph() {
+            const graphElement = document.getElementById("graph");
+            graphElement.src = graphFolder + graphs[currentIndex];
+            graphElement.alt = `Graph ${currentIndex + 1}`;
+        }
+
+        // Event listener for keyboard arrow keys
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "ArrowRight") {
+                // Navigate to the next graph
+                currentIndex = (currentIndex < graphs.length - 1) ? currentIndex + 1 : 0;
+                updateGraph();
+            } else if (event.key === "ArrowLeft") {
+                // Navigate to the previous graph
+                currentIndex = (currentIndex > 0) ? currentIndex - 1 : graphs.length - 1;
+                updateGraph();
+            }
+        });
+
+        // Initialize the first graph
+        updateGraph();
+    </script>
+</body>
+</html>

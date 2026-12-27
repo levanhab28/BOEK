@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>T-Distribution Confidence Intervals</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f0f0;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <img id="animation" src="t confidence interval/frames/t_distribution_frame_0.png" alt="T-Distribution Animation">
+    <script>
+        // Generate frame paths
+        const frames = Array.from({ length: 7 }, (_, i) => `t confidence interval/frames/t_distribution_frame_${i}.png`);
+
+        let currentFrame = 0;
+        const imgElement = document.getElementById("animation");
+
+        // Keyboard navigation for left and right arrow keys
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "ArrowRight") {
+                // Move to the next frame
+                currentFrame = (currentFrame + 1) % frames.length;
+            } else if (event.key === "ArrowLeft") {
+                // Move to the previous frame
+                currentFrame = (currentFrame - 1 + frames.length) % frames.length;
+            }
+            imgElement.src = frames[currentFrame];
+        });
+    </script>
+</body>
+</html>

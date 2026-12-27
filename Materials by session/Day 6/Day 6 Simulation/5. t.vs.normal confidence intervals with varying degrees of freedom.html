@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Combined Confidence Intervals</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f0f0;
+        }
+        img {
+            max-width: 80%;
+            height: auto;
+        }
+        .animation {
+            margin: 10px 0;
+        }
+        .input-section {
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="input-section">
+    <label for="df-select">Input the t-random number degrees of freedom: </label>
+    <select id="df-select">
+        <option value="1" selected>1</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+        <option value="5">5</option>
+        <option value="6">6</option>
+        <option value="7">7</option>
+        <option value="8">8</option>
+        <option value="9">9</option>
+        <option value="10">10</option>
+        <option value="20">20</option>
+        <option value="30">30</option>
+        <option value="40">40</option>
+        <option value="50">50</option>
+        <option value="60">60</option>
+        <option value="70">70</option>
+        <option value="80">80</option>
+        <option value="90">90</option>
+        <option value="100">100</option>
+        <option value="200">200</option>
+        <option value="300">300</option>
+        <option value="400">400</option>
+        <option value="500">500</option>
+        <option value="600">600</option>
+        <option value="700">700</option>
+        <option value="800">800</option>
+        <option value="900">900</option>
+        <option value="1000">1000</option>
+    </select>
+</div>
+
+<!-- T-distribution animation -->
+<div class="animation">
+    <img id="t-animation" src="t confidence interval/frames/t_distribution_frame_1_0.png" alt="T-Distribution Animation">
+</div>
+
+<!-- Normal distribution animation -->
+<div class="animation">
+    <img id="normal-animation" src="Normal confidence interval/frames/conf_interval_70_frame_0.png" alt="Normal Distribution Animation">
+</div>
+
+<script>
+    // Number of frames (adjust if the number of frames changes)
+    const totalFrames = 7; // Update this if the number of frames changes
+
+    let currentTFrame = 0;
+    let currentNormalFrame = 0;
+
+    const tImgElement = document.getElementById("t-animation");
+    const normalImgElement = document.getElementById("normal-animation");
+
+    // Function to generate T-distribution frames based on selected degrees of freedom
+    function generateTFrames(df) {
+        return Array.from({ length: totalFrames }, (_, i) => `t confidence interval/frames/t_distribution_frame_${df}_${i}.png`);
+    }
+
+    // Function to generate Normal distribution frames based on the degrees of freedom
+    function generateNormalFrames(df) {
+        if (df < 2) {
+            return Array.from({ length: totalFrames }, (_, i) => `Normal confidence interval/frames/conf_interval_70_frame_${i}.png`);
+        } else if (df < 4) {
+            return Array.from({ length: totalFrames }, (_, i) => `Normal confidence interval/frames/conf_interval_15_frame_${i}.png`);
+        } else if (df < 10) {
+            return Array.from({ length: totalFrames }, (_, i) => `Normal confidence interval/frames/conf_interval_6_frame_${i}.png`);
+        } else {
+            return Array.from({ length: totalFrames }, (_, i) => `Normal confidence interval/frames/conf_interval_frame_${i}.png`);
+        }
+    }
+
+    // Initialize with t = 1
+    let tFrames = generateTFrames(1);
+    let normalFrames = generateNormalFrames(1);
+
+    // Function to animate T and Normal distribution frames
+    function showNextFrame() {
+        currentTFrame = (currentTFrame + 1) % tFrames.length;
+        currentNormalFrame = (currentNormalFrame + 1) % normalFrames.length;
+        tImgElement.src = tFrames[currentTFrame];
+        normalImgElement.src = normalFrames[currentNormalFrame];
+    }
+
+    function showPreviousFrame() {
+        currentTFrame = (currentTFrame - 1 + tFrames.length) % tFrames.length;
+        currentNormalFrame = (currentNormalFrame - 1 + normalFrames.length) % normalFrames.length;
+        tImgElement.src = tFrames[currentTFrame];
+        normalImgElement.src = normalFrames[currentNormalFrame];
+    }
+
+    // Add event listener for degree of freedom selection
+    document.getElementById("df-select").addEventListener("change", (event) => {
+        const df = parseInt(event.target.value);
+        tFrames = generateTFrames(df); // Update frames based on selected df
+        normalFrames = generateNormalFrames(df); // Update normal frames based on df
+        currentTFrame = 0; // Reset animation
+        currentNormalFrame = 0; // Reset animation
+        tImgElement.src = tFrames[0]; // Show the first T frame
+        normalImgElement.src = normalFrames[0]; // Show the first Normal frame
+    });
+
+    // Add keyboard navigation for left and right arrow keys
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "ArrowRight") {
+            showNextFrame();
+        } else if (event.key === "ArrowLeft") {
+            showPreviousFrame();
+        }
+    });
+
+    // Show the first frames initially
+    tImgElement.src = tFrames[0];
+    normalImgElement.src = normalFrames[0];
+</script>
+
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>t-Distribution vs Standard Normal Animation</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f0f0;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+    </style>
+</head>
+<body>
+    <img id="animation" src="t-normal cdf/frames/t_normal_frame_cdf1.png" alt="t-Distribution Animation">
+    <script>
+        // Generate the frame paths
+        const frames = [];
+        for (let df = 1; df <= 10; df++) {
+            frames.push(`t-normal cdf/frames/t_normal_frame_cdf${df}.png`);
+        }
+        for (let df = 20; df <= 100; df += 10) {
+            frames.push(`frames/t_normal_frame_cdf${df}.png`);
+        }
+        for (let df = 200; df <= 1000; df += 100) {
+            frames.push(`frames/t_normal_frame_cdf${df}.png`);
+        }
+
+        // Initialize current frame
+        let currentFrame = 0;
+        const imgElement = document.getElementById("animation");
+
+        // Add keyboard navigation with left and right arrow keys
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "ArrowRight") {
+                // Navigate to the next frame
+                currentFrame = (currentFrame + 1) % frames.length;
+                imgElement.src = frames[currentFrame];
+            } else if (event.key === "ArrowLeft") {
+                // Navigate to the previous frame
+                currentFrame = (currentFrame - 1 + frames.length) % frames.length;
+                imgElement.src = frames[currentFrame];
+            }
+        });
+    </script>
+</body>
+</html>

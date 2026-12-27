@@ -1,0 +1,14 @@
+# Never upload
+Textbooks/
+*.mp4
+*.zip
+__pycache__/
+*.pyc
+**/frames/
+simulation.csv
+*Ánh*
+Participant list*
+
+# Office / OneDrive temporary files
+~$*
+desktop.ini

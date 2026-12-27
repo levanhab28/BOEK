@@ -1,0 +1,9 @@
+Data on Sales of Monet Paintings (430 observations)
+Source: Author.
+
+Price = Sale Price in $ (million),
+Height = Height (inches),
+Width = Width (inches),
+Signed = Dummy variable = 1 if signed, 0 if not,
+Picture = ID number (identifies repeat sales),
+House = Code for auction house where sale took place.

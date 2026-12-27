@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Confidence Interval Animation</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f0f0;
+        }
+        img {
+            max-width: 80%;
+            height: auto;
+        }
+    </style>
+</head>
+<body>
+
+<img id="animation" src="Normal confidence interval/frames/conf_interval_frame_0.png" alt="Confidence Interval Animation">
+
+<script>
+    // Number of frames (adjust if you add/remove frames)
+    const totalFrames = 7; // Update this if the number of frames changes
+    const frames = Array.from({ length: totalFrames }, (_, i) => `Normal confidence interval/frames/conf_interval_frame_${i}.png`);
+
+    let currentFrame = 0;
+    const imgElement = document.getElementById("animation");
+
+    // Function to show the next frame
+    function showNextFrame() {
+        currentFrame = (currentFrame + 1) % frames.length;
+        imgElement.src = frames[currentFrame];
+    }
+
+    // Function to show the previous frame
+    function showPreviousFrame() {
+        currentFrame = (currentFrame - 1 + frames.length) % frames.length;
+        imgElement.src = frames[currentFrame];
+    }
+
+    // Add keyboard navigation for left and right arrow keys
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "ArrowRight") {
+            showNextFrame();
+        } else if (event.key === "ArrowLeft") {
+            showPreviousFrame();
+        }
+    });
+
+    // Show the first frame initially
+    imgElement.src = frames[0];
+</script>
+
+</body>
+</html>

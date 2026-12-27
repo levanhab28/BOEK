@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kernel Density Viewer</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f0f0;
+        }
+        img {
+            max-width: 80%;
+            height: auto;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+        .navigation {
+            margin-top: 20px;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Kernel Density Viewer</h1>
+    <p>Use the arrow keys to navigate through the graphs.</p>
+
+    <div>
+        <img id="density-image" src="F-distribution/Kernel Density/kernel_density_dfd_10.png" alt="Kernel Density">
+    </div>
+
+    <div class="navigation">
+        <button onclick="previousFrame()">Previous</button>
+        <button onclick="nextFrame()">Next</button>
+    </div>
+
+    <script>
+        // List of degrees of freedom
+        const dfs = [10, 15, 20, 25, 30, 35, 40, 45, 50, 100, 150, 200, 250, 300, 350, 400, 
+                     450, 500, 1000, 2000, 3000, 4000, 5000, 6000, 7000, 8000, 9000, 10000];
+        let currentIndex = 0;
+
+        const imageElement = document.getElementById('density-image');
+
+        // Function to update the image source
+        function updateImage() {
+            imageElement.src = `F-distribution/Kernel Density/kernel_density_dfd_${dfs[currentIndex]}.png`;
+            imageElement.alt = `F-distribution/Kernel Density (dfd = ${dfs[currentIndex]})`;
+        }
+
+        // Show the previous graph
+        function previousFrame() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                updateImage();
+            }
+        }
+
+        // Show the next graph
+        function nextFrame() {
+            if (currentIndex < dfs.length - 1) {
+                currentIndex++;
+                updateImage();
+            }
+        }
+
+        // Add keyboard navigation
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'ArrowRight') {
+                nextFrame();
+            } else if (event.key === 'ArrowLeft') {
+                previousFrame();
+            }
+        });
+
+        // Initialize with the first image
+        updateImage();
+    </script>
+
+</body>
+</html>

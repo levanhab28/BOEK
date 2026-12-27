@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chi-Square PDF Viewer</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f0f0;
+        }
+        img {
+            max-width: 80%;
+            height: auto;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+        .navigation {
+            margin-top: 20px;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Chi-Square PDF Viewer</h1>
+    <p>Use the arrow keys to navigate through the frames.</p>
+
+    <div>
+        <img id="chi-square-image" src="Chi2/chi2_pdf_df_1.png" alt="Chi-Square PDF">
+    </div>
+
+    <div class="navigation">
+        <button onclick="previousFrame()">Previous</button>
+        <button onclick="nextFrame()">Next</button>
+    </div>
+
+    <script>
+        // List of degrees of freedom
+        const dfs = [1, 2, 3, 4, 5, 10, 15, 25, 50, 100, 150, 200, 250, 300, 
+        350, 400, 450, 500, 1000, 2000, 3000, 4000, 5000, 6000, 7000, 8000, 
+        9000, 10000];
+        let currentIndex = 0;
+
+        const imageElement = document.getElementById('chi-square-image');
+
+        // Function to update the image source
+        function updateImage() {
+            imageElement.src = `Chi2/chi2_pdf_df_${dfs[currentIndex]}.png`;
+            imageElement.alt = `Chi-Square PDF with df = ${dfs[currentIndex]}`;
+        }
+
+        // Show the previous frame
+        function previousFrame() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                updateImage();
+            }
+        }
+
+        // Show the next frame
+        function nextFrame() {
+            if (currentIndex < dfs.length - 1) {
+                currentIndex++;
+                updateImage();
+            }
+        }
+
+        // Add keyboard navigation
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'ArrowRight') {
+                nextFrame();
+            } else if (event.key === 'ArrowLeft') {
+                previousFrame();
+            }
+        });
+
+        // Initialize with the first image
+        updateImage();
+    </script>
+
+</body>
+</html>
